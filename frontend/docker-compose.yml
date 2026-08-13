@@ -1,0 +1,11 @@
+services:
+  writeverify-frontend:
+    image: node:20-alpine
+    working_dir: /app
+    volumes:
+      - .:/app
+      - /app/node_modules
+    ports:
+      - "5173:5173"
+    # Added --legacy-peer-deps here to bypass the React 19 / React-Quill conflict
+    command: sh -c "npm install --legacy-peer-deps && npm run dev -- --host"

@@ -1,0 +1,116 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+/* --- QUILL CLEANUP --- */
+.ql-container.ql-snow {
+  border: none !important;
+}
+
+/* Target the toolbar by class (works with our ref) */
+.ql-toolbar.ql-snow {
+  border: none !important;
+  padding: 0 !important;
+  font-family: inherit;
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+}
+
+/* Fix Quill SVG icon alignment */
+.ql-snow.ql-toolbar button,
+.ql-snow.ql-toolbar .ql-formats button {
+  height: 26px !important;
+  width: 28px !important;
+  padding: 4px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 4px;
+}
+
+.ql-snow.ql-toolbar .ql-formats button:hover {
+  background-color: #f1f5f9 !important;
+}
+
+/* --- DYNAMIC FONT SETTINGS (Menu Visuals Uniformly 16px) --- */
+
+/* 1. Define the baseline default state (when no data-value is present) to say '16' */
+.ql-snow .ql-picker.ql-size .ql-picker-label::before { content: '16'; font-size: 16px; } 
+.ql-snow .ql-picker.ql-size .ql-picker-item:not([data-value])::before { content: '16'; font-size: 16px; }
+
+/* 2. Define the explicit custom sizes */
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value="12px"]::before,
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value="12px"]::before { content: '12'; font-size: 16px; }
+
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value="14px"]::before,
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value="14px"]::before { content: '14'; font-size: 16px; }
+
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value="18px"]::before,
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value="18px"]::before { content: '18'; font-size: 16px; }
+
+.ql-snow .ql-picker.ql-size .ql-picker-label[data-value="20px"]::before,
+.ql-snow .ql-picker.ql-size .ql-picker-item[data-value="20px"]::before { content: '20'; font-size: 16px; }
+/* --- PERMANENT FONT LABELS --- */
+.ql-snow .ql-picker.ql-font .ql-picker-label::before { content: 'Times New Roman'; } 
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value="times-new-roman"]::before,
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value="times-new-roman"]::before { content: 'Times New Roman'; font-family: 'Times New Roman', serif; }
+.ql-snow .ql-picker.ql-font .ql-picker-label[data-value="arial"]::before,
+.ql-snow .ql-picker.ql-font .ql-picker-item[data-value="arial"]::before { content: 'Arial'; font-family: 'Arial', sans-serif; }
+
+/* --- THE A4 PAPER (LOCKED TO TIMES NEW ROMAN) --- */
+.ql-editor {
+  min-height: 800px; 
+  padding: 40px 60px 80px 60px !important; 
+  font-family: 'Times New Roman', serif !important; /* This strictly prevents any other font from rendering */
+  font-size: 16px; 
+  line-height: 1.8;
+  overflow-y: hidden !important; 
+}
+
+/* Toolbar formatting groups spacing */
+.ql-toolbar .ql-formats {
+  margin-right: 15px !important;
+}
+
+/* Active state styling */
+.ql-snow .ql-toolbar button.ql-active,
+.ql-snow.ql-toolbar button.ql-active {
+  background: #dbeafe !important;
+  border-radius: 4px !important;
+}
+
+.ql-snow .ql-toolbar button.ql-active svg,
+.ql-snow.ql-toolbar button.ql-active svg {
+  stroke: #2563eb !important;
+}
+
+.ql-snow .ql-toolbar button.ql-active .ql-fill,
+.ql-snow.ql-toolbar button.ql-active .ql-fill {
+  fill: #2563eb !important;
+}
+
+.ql-snow .ql-toolbar button.ql-active .ql-stroke,
+.ql-snow.ql-toolbar button.ql-active .ql-stroke {
+  stroke: #2563eb !important;
+}
+
+.ql-snow .ql-toolbar button:hover,
+.ql-snow.ql-toolbar button:focus,
+.ql-snow.ql-toolbar button:active,
+.ql-snow.ql-toolbar button:hover {
+  background: #f1f5f9 !important;
+  border-radius: 4px !important;
+}
+
+.ql-toolbar button.ql-active {
+  background-color: #dbeafe !important;
+}
+
+.ql-snow .ql-picker.ql-expanded .ql-picker-label,
+.ql-snow .ql-picker-label.ql-active {
+  color: #2563eb !important;
+}
+
+.ql-container.ql-snow {
+  border: none !important;
+}
